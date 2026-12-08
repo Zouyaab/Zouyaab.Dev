@@ -230,6 +230,7 @@
   .hp { position: absolute; left: -9999px; }
   .note { text-align: center; font-size: 13px; min-height: 20px; font-weight: 600; }
   .note.ok { color: #1e6b33; } .note.err { color: var(--red-2); }
+  .note a { text-decoration: underline; }
   .direct { margin-top: 14px; font-size: 13px; color: #444; }
   .direct a { font-weight: 700; border-bottom: 2px solid var(--red-2); }
 
@@ -755,11 +756,19 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ name: data.name.trim(), email: data.email.trim(), subject: data.subject.trim(), message: data.message.trim(),
           _replyto: data.email.trim(), _subject: `Portfolio contact: ${data.subject.trim()}`, _template: 'table', _captcha: 'false' }),
+        signal: AbortSignal.timeout(10000),
       });
-      if (!res.ok) throw new Error('send failed');
+      const result = await res.json().catch(() => ({}));
+      // FormSubmit can answer 200 with success "false" (e.g. inbox not yet activated)
+      if (!res.ok || String(result.success) === 'false') throw new Error(result.message || 'send failed');
       note.textContent = 'Message sent — I’ll get back to you soon.'; note.className = 'note ok'; form.reset();
     } catch {
-      note.textContent = 'Could not send right now. Email me at zouyaabh@gmail.com.'; note.className = 'note err';
+      // The form service is unreachable: hand the message to the visitor's email app so it isn't lost.
+      const body = `${data.message.trim()}\n\n— ${data.name.trim()} (${data.email.trim()})`;
+      const mailto = `mailto:zouyaabh@gmail.com?subject=${encodeURIComponent(`Portfolio contact: ${data.subject.trim()}`)}&body=${encodeURIComponent(body)}`;
+      note.innerHTML = `The form service is down, so I’ve opened your email app with your message filled in — just press send. Nothing opened? <a href="${mailto}">Click here</a>.`;
+      note.className = 'note err';
+      location.href = mailto;
     }
   });
 </script>
