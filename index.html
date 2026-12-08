@@ -300,7 +300,9 @@
     /* full-bleed photo with centred white text over it */
     .hero { min-height: 100vh; min-height: 100svh; color: #fff; }
     .hero-dark { position: absolute; inset: 0; height: auto; min-height: 0; clip-path: none; }
-    .hero-photo img { object-position: 50% 15%; -webkit-mask-image: none; mask-image: none; }
+    /* start the photo below the 60px header bar so the head isn't hidden behind it */
+    .hero-photo { top: 60px; }
+    .hero-photo img { object-position: 50% 0%; -webkit-mask-image: none; mask-image: none; }
     .hero-photo::after { background: linear-gradient(180deg, rgba(11,11,11,.3) 0%, rgba(11,11,11,0) 22%, rgba(11,11,11,.55) 46%, rgba(11,11,11,.75) 70%, rgba(11,11,11,.9) 100%); }
     /* text sits a little below the middle of the photo, as in the Figma mobile frame */
     .hero-body { min-height: 100vh; min-height: 100svh; justify-content: flex-start; align-items: center; text-align: center; padding-top: calc(60px + 44vh); padding-top: calc(60px + 44svh); padding-bottom: 48px; }
