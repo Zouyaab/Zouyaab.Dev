@@ -5,18 +5,19 @@ Plain HTML, CSS and JavaScript — no build step, no dependencies. Served by Git
 
 | File | Purpose |
 |---|---|
-| `index.html` | All content and sections |
-| `styles.css` | Layout, light/dark themes, responsive rules |
-| `script.js` | Mobile nav, active link, theme toggle, scroll reveal, contact form |
+| `index.html` | All content, styles and scripts in one file |
+| `assets/zouyaab.webp` | Hero photo |
+| `assets/zh-mark.svg` | ZH logo mark, used as the favicon |
 
 ## Theme
 
-Colours live as variables at the top of `styles.css` (`:root` for light, and the
-dark block below it). Dark mode follows the OS until the visitor uses the toggle.
+Colours live as variables at the top of the `<style>` block in `index.html`
+(`--ink`, `--grey`, `--red`, …). The phone layout is the `max-width: 860px` block.
 
 ## Adding a project
 
-Featured projects are `<article class="feature">` blocks in the `#work` section;
-smaller ones are `<article class="card">` blocks under "More projects".
+Projects are `<article class="tile">` blocks in the `#portfolio` grid. `data-cat`
+sets which filter tabs show it (`client`, `oss`, `ml`), and the `.art` class picks
+the tile background.
 
-The contact form posts to FormSubmit (`FORM_ENDPOINT` in `script.js`).
+The contact form posts to FormSubmit (the `fetch` call at the end of `index.html`).
