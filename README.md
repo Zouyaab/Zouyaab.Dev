@@ -20,4 +20,4 @@ Projects are `<article class="tile">` blocks in the `#portfolio` grid. `data-cat
 sets which filter tabs show it (`client`, `oss`, `ml`), and the `.art` class picks
 the tile background.
 
-The contact form posts to FormSubmit (the `fetch` call at the end of `index.html`).
+The contact form posts to Web3Forms (the `fetch` call at the end of `index.html`), which emails each message to zouyaabh@gmail.com. The access key in the code is public by design.
